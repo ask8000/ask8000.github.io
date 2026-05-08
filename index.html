@@ -1,1 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Athri Karunamurthy — Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    :root {
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --border:    #30363d;
+      --accent:    #58a6ff;
+      --accent2:   #3fb950;
+      --muted:     #8b949e;
+      --text:      #e6edf3;
+      --text-dim:  #c9d1d9;
+      --tag-bg:    #1f2937;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; height: 60px;
+      background: rgba(13,17,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .logo { font-family: 'JetBrains Mono', monospace; font-size: .9rem; color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 1.8rem; }
+    nav ul a { color: var(--muted); text-decoration: none; font-size: .875rem; transition: color .2s; }
+    nav ul a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(88,166,255,.08) 0%, transparent 70%);
+    }
+    .avatar {
+      width: 110px; height: 110px; border-radius: 50%;
+      border: 3px solid var(--border);
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 0 6px rgba(88,166,255,.08);
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: -.02em; }
+    .hero h1 span { color: var(--accent); }
+    .hero .tagline {
+      margin-top: .75rem;
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 520px;
+    }
+    .hero-links { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .6rem 1.25rem; border-radius: 8px;
+      font-size: .875rem; font-weight: 500; text-decoration: none;
+      transition: all .2s;
+    }
+    .btn-primary { background: var(--accent); color: #0d1117; }
+    .btn-primary:hover { background: #79c0ff; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text-dim); background: transparent; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 2px;
+      padding: 0 1.5rem 4rem;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 1.25rem 2rem; text-align: center; min-width: 130px;
+      flex: 1; max-width: 200px;
+    }
+    .stat-card:first-child { border-radius: 10px 0 0 10px; }
+    .stat-card:last-child  { border-radius: 0 10px 10px 0; }
+    .stat-num { font-size: 1.9rem; font-weight: 700; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+    .stat-label { font-size: .75rem; color: var(--muted); margin-top: .25rem; text-transform: uppercase; letter-spacing: .06em; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+    .section-header { margin-bottom: 2.5rem; }
+    .section-label {
+      font-family: 'JetBrains Mono', monospace; font-size: .78rem;
+      color: var(--accent); text-transform: uppercase; letter-spacing: .1em;
+      margin-bottom: .5rem;
+    }
+    .section-title { font-size: 1.75rem; font-weight: 700; }
+
+    /* ── PROJECT GRID ── */
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      transition: border-color .2s, transform .2s;
+      text-decoration: none; color: inherit;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+    .card-icon {
+      font-size: 1.5rem; width: 44px; height: 44px;
+      border-radius: 8px; background: var(--tag-bg);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-badge {
+      font-size: .7rem; font-family: 'JetBrains Mono', monospace;
+      background: rgba(88,166,255,.12); color: var(--accent);
+      border: 1px solid rgba(88,166,255,.25);
+      padding: .2rem .55rem; border-radius: 20px; white-space: nowrap;
+    }
+    .card-badge.green {
+      background: rgba(63,185,80,.12); color: var(--accent2);
+      border-color: rgba(63,185,80,.25);
+    }
+    .card-title { font-size: 1.05rem; font-weight: 600; }
+    .card-desc { font-size: .875rem; color: var(--muted); flex: 1; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tag {
+      font-size: .7rem; font-family: 'JetBrains Mono', monospace;
+      background: var(--tag-bg); color: var(--muted);
+      padding: .2rem .55rem; border-radius: 4px;
+    }
+    .card-meta { display: flex; align-items: center; gap: 1rem; margin-top: auto; }
+    .meta-item { display: flex; align-items: center; gap: .3rem; font-size: .78rem; color: var(--muted); }
+
+    /* ── LANGUAGES ── */
+    .lang-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+    .lang-item { display: flex; flex-direction: column; gap: .5rem; }
+    .lang-info { display: flex; justify-content: space-between; font-size: .875rem; }
+    .lang-name { font-weight: 500; }
+    .lang-pct { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: .8rem; }
+    .lang-bar-track { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .lang-bar-fill { height: 100%; border-radius: 99px; transition: width 1s ease; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: .35rem; }
+
+    /* ── OTHER PROJECTS ── */
+    .mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .75rem; }
+    .mini-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.1rem 1.25rem;
+      display: flex; flex-direction: column; gap: .5rem;
+      transition: border-color .2s;
+    }
+    .mini-card:hover { border-color: var(--accent); }
+    .mini-title { font-size: .95rem; font-weight: 600; display: flex; align-items: center; gap: .5rem; }
+    .mini-desc { font-size: .82rem; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center; padding: 2.5rem 1.5rem;
+      color: var(--muted); font-size: .82rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    @media (max-width: 600px) {
+      nav ul { gap: 1rem; }
+      .stat-card:first-child, .stat-card:last-child { border-radius: 10px; }
+      .stat-card { max-width: 100%; border-radius: 10px !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">ask8000</span>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#languages">Languages</a></li>
+    <li><a href="#other">More</a></li>
+    <li><a href="https://github.com/ask8000" target="_blank">GitHub ↗</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <img class="avatar" src="https://avatars.githubusercontent.com/u/79021820?v=4" alt="Athri Karunamurthy" />
+  <h1>Athri <span>Karunamurthy</span></h1>
+  <p class="tagline">Building across the stack — from OpenGL renderers and C++ game engines to full-stack web apps and Flutter mobile apps.</p>
+  <div class="hero-links">
+    <a class="btn btn-primary" href="https://github.com/ask8000" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+      GitHub Profile
+    </a>
+    <a class="btn btn-outline" href="mailto:athrik@icloud.com">Contact</a>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-card">
+    <div class="stat-num">16</div>
+    <div class="stat-label">Repositories</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">760+</div>
+    <div class="stat-label">Commits</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">8</div>
+    <div class="stat-label">Languages</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Ecosystems</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">2021</div>
+    <div class="stat-label">Coding Since</div>
+  </div>
+</div>
+
+<!-- FEATURED PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <div class="section-label">// featured</div>
+    <div class="section-title">Key Projects</div>
+  </div>
+
+  <div class="project-grid">
+
+    <!-- Peared -->
+    <a class="project-card" href="https://github.com/Pearedco/Peared" target="_blank">
+      <div class="card-top">
+        <div class="card-icon">🍐</div>
+        <span class="card-badge green">560 commits</span>
+      </div>
+      <div class="card-title">Peared — Official Website</div>
+      <div class="card-desc">Full-stack volunteer coordination platform with authentication, event management, admin dashboards, and team sign-up flows. The most commit-dense project in the portfolio.</div>
+      <div class="card-tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">CSS</span>
+        <span class="tag">HTML</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Express</span>
+      </div>
+      <div class="card-meta">
+        <span class="meta-item">⭐ 2</span>
+        <span class="meta-item">📁 ~476 KB</span>
+        <span class="meta-item">Updated 2026</span>
+      </div>
+    </a>
+
+    <!-- MIT Battlecode 2026 -->
+    <a class="project-card" href="https://github.com/ask8000/battlecode26" target="_blank">
+      <div class="card-top">
+        <div class="card-icon">⚔️</div>
+        <span class="card-badge">4 commits</span>
+      </div>
+      <div class="card-title">MIT Battlecode 2026</div>
+      <div class="card-desc">Competitive AI bot for MIT's annual Battlecode programming competition. Implements strategic decision-making, pathfinding, and real-time unit coordination in Java against opponents in a game engine sandbox.</div>
+      <div class="card-tags">
+        <span class="tag">Java</span>
+        <span class="tag">AI</span>
+        <span class="tag">Competition</span>
+      </div>
+      <div class="card-meta">
+        <span class="meta-item">🏆 MIT Competition</span>
+        <span class="meta-item">Updated 2026</span>
+      </div>
+    </a>
+
+    <!-- Cambridge Battlecode 2026 -->
+    <a class="project-card" href="https://github.com/ask8000/cambattlecode26" target="_blank">
+      <div class="card-top">
+        <div class="card-icon">🏛️</div>
+        <span class="card-badge">11 commits</span>
+      </div>
+      <div class="card-title">Cambridge Battlecode 2026</div>
+      <div class="card-desc">Collaborative Battlecode 2026 AI strategy bot developed for Cambridge's team entry. Includes the full competition engine and tooling — Java bot logic, Python scripts for analysis, and Jinja templating for automation.</div>
+      <div class="card-tags">
+        <span class="tag">Java</span>
+        <span class="tag">Python</span>
+        <span class="tag">Jinja</span>
+        <span class="tag">Competition</span>
+      </div>
+      <div class="card-meta">
+        <span class="meta-item">🏆 Cambridge Team</span>
+        <span class="meta-item">📁 ~4.9 MB</span>
+        <span class="meta-item">Updated 2026</span>
+      </div>
+    </a>
+
+    <!-- FlightSimulator -->
+    <a class="project-card" href="https://github.com/ask8000/FlightSimulator" target="_blank">
+      <div class="card-top">
+        <div class="card-icon">✈️</div>
+        <span class="card-badge">23 commits</span>
+      </div>
+      <div class="card-title">Flight Simulator</div>
+      <div class="card-desc">Real-time 3D flight simulator built with C++ and OpenGL. Features 3D model loading, camera controls, and physics-based movement — built entirely from low-level graphics primitives.</div>
+      <div class="card-tags">
+        <span class="tag">C++</span>
+        <span class="tag">OpenGL</span>
+        <span class="tag">C</span>
+        <span class="tag">Makefile</span>
+      </div>
+      <div class="card-meta">
+        <span class="meta-item">📁 ~800 KB</span>
+        <span class="meta-item">Updated 2026</span>
+      </div>
+    </a>
+
+    <!-- OpenGL Game -->
+    <a class="project-card" href="https://github.com/ask8000/openglGame" target="_blank">
+      <div class="card-top">
+        <div class="card-icon">🎮</div>
+        <span class="card-badge">7 commits</span>
+      </div>
+      <div class="card-title">OpenGL Game</div>
+      <div class="card-desc">3D vehicle-based game using C++ and OpenGL with custom GLSL shaders for lighting and rendering. Demonstrates knowledge of the full graphics pipeline from vertex buffers to fragment shading.</div>
+      <div class="card-tags">
+        <span class="tag">C++</span>
+        <span class="tag">OpenGL</span>
+        <span class="tag">GLSL</span>
+        <span class="tag">C</span>
+      </div>
+      <div class="card-meta">
+        <span class="meta-item">📁 ~790 KB</span>
+        <span class="meta-item">Updated 2026</span>
+      </div>
+    </a>
+
+    <!-- GroupPearedBeta -->
+    <a class="project-card" href="https://github.com/ask8000/GroupPearedBeta" target="_blank">
+      <div class="card-top">
+        <div class="card-icon">🌐</div>
+        <span class="card-badge green">169 commits</span>
+      </div>
+      <div class="card-title">Group Peared Beta</div>
+      <div class="card-desc">Event management web app with admin and volunteer portals, paginated dynamic listings, and session-based authentication. Backend built with Express + SQLite; frontend uses EJS templating.</div>
+      <div class="card-tags">
+        <span class="tag">Node.js</span>
+        <span class="tag">Express</span>
+        <span class="tag">EJS</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">CSS</span>
+      </div>
+      <div class="card-meta">
+        <span class="meta-item">📁 ~210 KB</span>
+        <span class="meta-item">Updated 2025</span>
+      </div>
+    </a>
+
+    <!-- RoomAnalyzer -->
+    <a class="project-card" href="https://github.com/ask8000/RoomAnalyzer" target="_blank">
+      <div class="card-top">
+        <div class="card-icon">📐</div>
+        <span class="card-badge">29 commits</span>
+      </div>
+      <div class="card-title">Room Analyzer</div>
+      <div class="card-desc">Flutter mobile app that analyzes room layouts. Largest Dart project in the portfolio with a full test suite. Deployed via GitHub Codespaces for cross-platform development.</div>
+      <div class="card-tags">
+        <span class="tag">Dart</span>
+        <span class="tag">Flutter</span>
+        <span class="tag">Docker</span>
+      </div>
+      <div class="card-meta">
+        <span class="meta-item">📁 ~14 MB</span>
+        <span class="meta-item">Updated 2025</span>
+      </div>
+    </a>
+
+    <!-- PhotoEditor -->
+    <a class="project-card" href="https://github.com/ask8000/PhotoEditor" target="_blank">
+      <div class="card-top">
+        <div class="card-icon">🖼️</div>
+        <span class="card-badge">16 commits</span>
+      </div>
+      <div class="card-title">Photo Editor</div>
+      <div class="card-desc">Cross-platform photo editing app built with Flutter and Dart. Supports image manipulation features and runs on web and mobile from a single codebase.</div>
+      <div class="card-tags">
+        <span class="tag">Dart</span>
+        <span class="tag">Flutter</span>
+        <span class="tag">Docker</span>
+      </div>
+      <div class="card-meta">
+        <span class="meta-item">📁 ~2.8 MB</span>
+        <span class="meta-item">Updated 2025</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section id="languages" style="background: var(--surface); max-width: 100%; padding: 5rem 1.5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="section-header">
+      <div class="section-label">// skills</div>
+      <div class="section-title">Languages & Technologies</div>
+    </div>
+    <div class="lang-grid">
+      <div class="lang-item">
+        <div class="lang-info">
+          <span class="lang-name"><span class="dot" style="background:#f34b7d"></span>C++</span>
+          <span class="lang-pct">49.5%</span>
+        </div>
+        <div class="lang-bar-track"><div class="lang-bar-fill" style="width:49.5%;background:#f34b7d"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-info">
+          <span class="lang-name"><span class="dot" style="background:#555555"></span>C</span>
+          <span class="lang-pct">17.1%</span>
+        </div>
+        <div class="lang-bar-track"><div class="lang-bar-fill" style="width:17.1%;background:#555555"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-info">
+          <span class="lang-name"><span class="dot" style="background:#2980b9"></span>CSS</span>
+          <span class="lang-pct">7.9%</span>
+        </div>
+        <div class="lang-bar-track"><div class="lang-bar-fill" style="width:7.9%;background:#2980b9"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-info">
+          <span class="lang-name"><span class="dot" style="background:#f1e05a"></span>JavaScript</span>
+          <span class="lang-pct">7.8%</span>
+        </div>
+        <div class="lang-bar-track"><div class="lang-bar-fill" style="width:7.8%;background:#f1e05a"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-info">
+          <span class="lang-name"><span class="dot" style="background:#e34c26"></span>HTML</span>
+          <span class="lang-pct">6.1%</span>
+        </div>
+        <div class="lang-bar-track"><div class="lang-bar-fill" style="width:6.1%;background:#e34c26"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-info">
+          <span class="lang-name"><span class="dot" style="background:#00b4ab"></span>Dart</span>
+          <span class="lang-pct">3.8%</span>
+        </div>
+        <div class="lang-bar-track"><div class="lang-bar-fill" style="width:3.8%;background:#00b4ab"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-info">
+          <span class="lang-name"><span class="dot" style="background:#b07219"></span>Java</span>
+          <span class="lang-pct">1.4%</span>
+        </div>
+        <div class="lang-bar-track"><div class="lang-bar-fill" style="width:1.4%;background:#b07219"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-info">
+          <span class="lang-name"><span class="dot" style="background:#3572A5"></span>Python</span>
+          <span class="lang-pct">0.2%</span>
+        </div>
+        <div class="lang-bar-track"><div class="lang-bar-fill" style="width:0.2%;background:#3572A5"></div></div>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem; display: flex; flex-wrap: wrap; gap: .75rem;">
+      <span class="tag" style="padding:.4rem .9rem;font-size:.8rem;">OpenGL</span>
+      <span class="tag" style="padding:.4rem .9rem;font-size:.8rem;">GLSL Shaders</span>
+      <span class="tag" style="padding:.4rem .9rem;font-size:.8rem;">Flutter</span>
+      <span class="tag" style="padding:.4rem .9rem;font-size:.8rem;">Express.js</span>
+      <span class="tag" style="padding:.4rem .9rem;font-size:.8rem;">SQLite</span>
+      <span class="tag" style="padding:.4rem .9rem;font-size:.8rem;">Node.js</span>
+      <span class="tag" style="padding:.4rem .9rem;font-size:.8rem;">EJS</span>
+      <span class="tag" style="padding:.4rem .9rem;font-size:.8rem;">Docker</span>
+      <span class="tag" style="padding:.4rem .9rem;font-size:.8rem;">GitHub Codespaces</span>
+      <span class="tag" style="padding:.4rem .9rem;font-size:.8rem;">Pygame</span>
+      <span class="tag" style="padding:.4rem .9rem;font-size:.8rem;">Makefile</span>
+    </div>
+  </div>
+</section>
+
+<!-- OTHER PROJECTS -->
+<section id="other">
+  <div class="section-header">
+    <div class="section-label">// more work</div>
+    <div class="section-title">Other Projects</div>
+  </div>
+  <div class="mini-grid">
+
+    <div class="mini-card">
+      <div class="mini-title">🎮 UFOh</div>
+      <div class="mini-desc">A Python arcade shooter game built with Pygame. Manages sprites, collision detection, and game loop logic.</div>
+      <div class="card-tags" style="margin-top:.25rem">
+        <span class="tag">Python</span>
+        <span class="tag">Pygame</span>
+      </div>
+    </div>
+
+    <div class="mini-card">
+      <div class="mini-title">✏️ Drawing App</div>
+      <div class="mini-desc">Flutter-based drawing application supporting freehand canvas input across iOS, Android, and web.</div>
+      <div class="card-tags" style="margin-top:.25rem">
+        <span class="tag">Dart</span>
+        <span class="tag">Flutter</span>
+      </div>
+    </div>
+
+    <div class="mini-card">
+      <div class="mini-title">📚 Study App</div>
+      <div class="mini-desc">Flutter study aid app. Cross-platform design targeting both mobile and web from a single Dart codebase.</div>
+      <div class="card-tags" style="margin-top:.25rem">
+        <span class="tag">Dart</span>
+        <span class="tag">Flutter</span>
+      </div>
+    </div>
+
+    <div class="mini-card">
+      <div class="mini-title">🔲 OpenGL Sandbox</div>
+      <div class="mini-desc">Low-level C++/OpenGL experimentation repo — custom shaders, geometry rendering, and graphics pipeline exploration.</div>
+      <div class="card-tags" style="margin-top:.25rem">
+        <span class="tag">C++</span>
+        <span class="tag">GLSL</span>
+        <span class="tag">OpenGL</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built by Athri Karunamurthy &nbsp;·&nbsp; <a href="https://github.com/ask8000" target="_blank">github.com/ask8000</a> &nbsp;·&nbsp; <a href="mailto:athrik@icloud.com">athrik@icloud.com</a></p>
+</footer>
+
+</body>
+</html>
